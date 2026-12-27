@@ -197,7 +197,7 @@ By comparing sequential Python processing with parallel execution using PySpark,
 The findings emphasize that efficient parallel genomic processing requires careful consideration of workload size, k-mer characteristics, and system configuration.
 
 ---
-**Author:** Shamazda Islam|
+**Author:** Shamazda Islam
 
 **Course:** Parallel Algorithms, Parallel, Distributed and HPC
 
