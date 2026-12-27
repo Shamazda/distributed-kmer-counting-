@@ -1,0 +1,13 @@
+{
+  "fasta_file": "data_sequence.fasta",
+  "number_of_records": 1,
+  "number_of_valid_segments": 1,
+  "raw_bp_total": 29903,
+  "valid_bp_total": 29903,
+  "longest_segment_bp": 29903,
+  "A": 8954,
+  "C": 5492,
+  "G": 5863,
+  "T": 9594,
+  "gc_percent": 37.9728
+}

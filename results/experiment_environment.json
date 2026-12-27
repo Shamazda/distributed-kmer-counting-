@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-12-27T01:42:58Z",
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "pyspark_version": "4.0.4",
+  "logical_cpus": 4,
+  "physical_cores": 2,
+  "total_ram_gb": 31.346,
+  "fasta_path": "/kaggle/input/datasets/oishyislam/data-gen/data_sequence.fasta",
+  "fasta_basename": "data_sequence.fasta",
+  "number_of_fasta_records": 1,
+  "number_of_valid_segments": 1,
+  "total_valid_bp": 29903,
+  "longest_segment_bp": 29903,
+  "gc_percent_longest_segment": 37.97278,
+  "full_run": true,
+  "input_sizes": [
+    100000,
+    1000000,
+    10000000
+  ],
+  "k_values": [
+    3,
+    7,
+    11,
+    21
+  ],
+  "workers": [
+    1,
+    2,
+    4
+  ],
+  "repetitions": 5,
+  "base_chunks": 4,
+  "base_reducers": 4,
+  "mutation_rate": 0.01,
+  "random_seed": 42,
+  "note": "local[n] uses one machine with n Spark task slots; it is not a multi-node cluster. Inputs larger than the longest real segment are synthetic tiled/mutated derivatives."
+}
