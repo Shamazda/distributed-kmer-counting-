@@ -4,7 +4,7 @@
 
 ## 1. Project Overview
 
-K-mer counting is a fundamental operation in bioinformatics that involves identifying and calculating the frequency of all possible subsequences of length *k* within a DNA sequence.
+K-mer counting finds how often each substring of length *k* appears in a DNA sequence. It is a fundamental operation in bioinformatics.
 
 As genomic datasets grow, traditional sequential algorithms can become computationally expensive. This project explores a parallel approach to k-mer counting using the **MapReduce programming paradigm and Apache Spark (PySpark)**.
 
@@ -35,6 +35,8 @@ Additional experiments were conducted using 200 real SARS-CoV-2 genomes.
 
 Synthetic benchmark sequences derived from the reference genome were also used to evaluate performance at larger input sizes.
 
+See [datasets/README.md](datasets/README.md) for sources and details.
+
 ## 4. Methodology
 
 The project consists of two major implementations.
@@ -54,8 +56,8 @@ The parallel implementation uses Apache Spark (PySpark) to distribute k-mer coun
 The workflow consists of four main stages:
 
 1. **Chunking:** Divide genomic sequences into smaller processing chunks while preserving boundary k-mers through overlapping regions.
-2. **Map:** Extract k-mers and generate key-value pairs `(k-mer, 1)`.
-3. **Shuffle and Sort:** Group identical k-mers together.
+2. **Map:** Extract k-mers as key-value pairs: `(k-mer, 1)` for naive counting, or `(k-mer, count)` for chunk-level counting.
+3. **Shuffle:** Bring identical k-mers together.
 4. **Reduce:** Aggregate the values to calculate the final frequency of each k-mer.
 
 Two parallel counting approaches were explored:
@@ -101,6 +103,8 @@ The following table presents the recorded execution times for the 10-million-bas
 - Sequential execution outperformed Spark for k = 21.
 - Parallel performance depends on workload characteristics and execution overhead.
 
+All result files are in the [results](results/) folder.
+
 ## 7. Optimization Experiments
 
 Several additional experiments were conducted to investigate performance optimization.
@@ -131,7 +135,9 @@ Dataset characteristics:
 
 Sequential and Spark implementations were compared using k = 7 and k = 21.
 
-The partition-level aggregation approach achieved faster execution than the sequential implementation in both tested configurations, while maintaining matching k-mer counts.
+At 200 genomes with 4 Spark task slots, partition-level aggregation was faster than sequential Python for both k = 7 (1.09 s vs 1.69 s) and k = 21 (1.36 s vs 1.75 s). At 35 genomes, sequential Python was faster. Spark and sequential counts matched.
+
+![Real genome experiment](results/figures/real_genomes_experiment.png)
 
 ## 9. Correctness Verification
 
@@ -151,7 +157,7 @@ All recorded correctness and boundary tests passed.
 The experimental results demonstrate that:
 
 1. MapReduce can improve k-mer counting performance for suitable workloads.
-2. Chunk-level aggregation helps reduce intermediate data and shuffle overhead.
+2. Chunk-level aggregation reduces the number of pairs emitted and improved runtime at larger inputs.
 3. The choice of k-mer length affects computational workload.
 4. Partitioning and reducer configurations influence execution performance.
 5. Spark introduces additional memory and execution overhead.
@@ -162,7 +168,7 @@ The experimental results demonstrate that:
 - Experiments were conducted on a single Kaggle machine.
 - Multi-node distributed cluster execution was not evaluated.
 - Only two physical CPU cores were available.
-- Some large benchmark inputs were synthetically generated.
+- All three main benchmark sizes (100K, 1M, 10M) were synthetic.
 - Memory experiments covered selected configurations.
 
 ## 12. Technologies Used
@@ -170,7 +176,7 @@ The experimental results demonstrate that:
 - Python
 - Apache Spark
 - PySpark
-- Google/Kaggle Notebook environment
+- Kaggle Notebook
 - Bioinformatics and FASTA sequence processing
 - Pandas
 - Matplotlib
@@ -180,13 +186,13 @@ The experimental results demonstrate that:
 The project can be executed through Kaggle Notebooks.
 
 1. Clone or download this repository.
-2. Open the notebook `kmer_counting.ipynb` in Kaggle.
-3. Upload the required SARS-CoV-2 FASTA dataset.
-4. Configure the dataset path in the notebook if necessary.
+2. Open the notebook `notebooks/kmer_counting.ipynb` in Kaggle.
+3. Attach both FASTA files from `datasets/`.
+4. Set `FASTA_PATH` to the reference genome's location.
 5. Execute the notebook cells sequentially.
 6. Review the generated benchmark results, correctness tests, and visualizations.
 
-For a local environment, Python and PySpark must be installed, along with the dependencies used in the notebook.
+For a local environment, install Python, Java and the packages in `requirements.txt`, and adjust the file paths.
 
 ## 14. Conclusion
 
@@ -202,4 +208,3 @@ The findings emphasize that efficient parallel genomic processing requires caref
 **Course:** Parallel Algorithms, Parallel, Distributed and HPC
 
 **Project:** Distributed K-mer Counting Using MapReduce
-
