@@ -197,11 +197,9 @@ By comparing sequential Python processing with parallel execution using PySpark,
 The findings emphasize that efficient parallel genomic processing requires careful consideration of workload size, k-mer characteristics, and system configuration.
 
 ---
+**Author:** Shamazda Islam|
 
 **Course:** Parallel Algorithms, Parallel, Distributed and HPC
 
 **Project:** Distributed K-mer Counting Using MapReduce
 
-**Author:** Shamazda Islam
-
-**Repository:** [GitHub – Distributed K-mer Counting](https://github.com/Shamazda/distributed-kmer-counting-)
